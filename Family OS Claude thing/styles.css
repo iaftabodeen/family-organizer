@@ -1,0 +1,240 @@
+:root {
+  --ink: #171519;
+  --paper: #f4f1ec;
+  --panel: rgba(255, 255, 255, 0.72);
+  --line: rgba(20, 20, 28, 0.16);
+  --accent: #2d624f;
+  --accent-dark: #1f4d3d;
+  --muted: #5f6472;
+  --danger: #9a2d31;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: "Avenir Next", "Trebuchet MS", "Gill Sans", sans-serif;
+  background:
+    radial-gradient(circle at 14% 12%, #d7f2ea 0%, transparent 34%),
+    radial-gradient(circle at 88% 0%, #f8e3ca 0%, transparent 28%),
+    linear-gradient(140deg, #dbe9f3, var(--paper));
+}
+
+.app-shell {
+  width: min(1080px, 95vw);
+  margin: 1.2rem auto 2.2rem;
+}
+
+.hero {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: stretch;
+}
+
+.hero-copy,
+.hero-stats,
+.card {
+  backdrop-filter: blur(6px);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 12px 26px rgba(31, 41, 56, 0.08);
+}
+
+.hero-copy {
+  padding: 1rem 1.1rem;
+}
+
+.eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+h1 {
+  margin: 0.2rem 0;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, serif;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+}
+
+.subtext {
+  margin: 0;
+  color: #3e4350;
+}
+
+.hero-stats {
+  padding: 0.8rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.hero-stats article {
+  background: rgba(250, 252, 255, 0.9);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.5rem 0.65rem;
+}
+
+.label {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.value {
+  margin: 0.2rem 0 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.grid {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.card {
+  padding: 0.9rem;
+}
+
+.card.full {
+  grid-column: 1 / -1;
+}
+
+h2 {
+  margin: 0 0 0.65rem;
+  font-size: 1rem;
+}
+
+.stack {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.row {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 0.48rem 0.55rem;
+  background: rgba(255, 255, 255, 0.92);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 88px;
+}
+
+button {
+  cursor: pointer;
+  padding: 0.48rem 0.68rem;
+  color: #ffffff;
+  border: 1px solid var(--accent-dark);
+  background: linear-gradient(180deg, #3a7c62, var(--accent));
+}
+
+button.danger {
+  background: linear-gradient(180deg, #b14347, var(--danger));
+  border-color: #7f2528;
+}
+
+.list {
+  margin: 0.7rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.item {
+  display: grid;
+  gap: 0.3rem;
+  background: rgba(255, 255, 255, 0.93);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.52rem 0.58rem;
+}
+
+.task-item {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+
+.task-item label {
+  display: flex;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.task-item.done span {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.line {
+  font-weight: 600;
+}
+
+.meta {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.footer-row {
+  margin-top: 1rem;
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.import {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 0.35rem 0.6rem;
+}
+
+.import input {
+  max-width: 210px;
+}
+
+@media (max-width: 860px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card.full {
+    grid-column: auto;
+  }
+}
